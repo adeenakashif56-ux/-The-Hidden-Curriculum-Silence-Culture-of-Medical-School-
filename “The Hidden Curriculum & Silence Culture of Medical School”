@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rare Voices Collective</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      background: #f7f9fb;
+      color: #222;
+      line-height: 1.6;
+    }
+    header {
+      background: #1f3c88;
+      color: white;
+      padding: 2rem;
+      text-align: center;
+    }
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+    }
+    h2 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+    .card {
+      background: white;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    textarea, input {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    button {
+      background: #1f3c88;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    footer {
+      background: #eee;
+      padding: 2rem;
+      font-size: 0.9rem;
+    }
+    .disclaimer {
+      background: #fff3cd;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ffeeba;
+      margin-bottom: 1.5rem;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Rare Voices Collective</h1>
+  <p>A non-profit space for people navigating rare or undiagnosed illness — built with medical students</p>
+</header>
+
+<section>
+  <div class="card">
+    <h2>Our Mission</h2>
+    <p>
+      Rare Voices Collective exists to provide a safe, anonymous, diagnosis-agnostic space
+      for people with rare or undiagnosed conditions to share experiences, support each other,
+      and be heard — without hierarchy, shame, or pressure to educate.
+    </p>
+    <p>
+      Medical students participate as listeners and learners, not as diagnosticians.
+    </p>
+  </div>
+
+  <div class="disclaimer">
+    <strong>Important Disclaimer:</strong><br/>
+    This platform does <strong>not</strong> provide medical advice, diagnosis, or treatment.
+    Content shared here reflects personal experiences only and should never replace care from
+    a licensed healthcare professional.
+  </div>
+
+  <div class="card">
+    <h2>Community Guidelines</h2>
+    <ul>
+      <li>No medical advice or diagnoses</li>
+      <li>No pressure to share personal information</li>
+      <li>Respect lived experience</li>
+      <li>Medical students listen, not prescribe</li>
+      <li>Harmful or exploitative content will be removed</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Anonymous Discussion Board</h2>
+
+  <div class="card">
+    <input id="title" placeholder="Post title (optional)" />
+    <textarea id="content" placeholder="Share your experience, thoughts, or questions..."></textarea>
+    <button onclick="addPost()">Post Anonymously</button>
+  </div>
+
+  <div id="posts"></div>
+</section>
+
+<footer>
+  <p>
+    Rare Voices Collective is a non-profit educational and support initiative.
+    Built to center lived experience and ethical listening.
+  </p>
+</footer>
+
+<script>
+  const postsContainer = document.getElementById("posts");
+
+  function loadPosts() {
+    const posts = JSON.parse(localStorage.getItem("posts")) || [];
+    postsContainer.innerHTML = "";
+    posts.reverse().forEach(post => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <h3>${post.title || "Anonymous Post"}</h3>
+        <p>${post.content}</p>
+        <small>Posted anonymously</small>
+      `;
+      postsContainer.appendChild(div);
+    });
+  }
+
+  function addPost() {
+    const title = document.getElementById("title").value;
+    const content = document.getElementById("content").value;
+
+    if (!content.trim()) return alert("Please write something.");
+
+    const posts = JSON.parse(localStorage.getItem("posts")) || [];
+    posts.push({ title, content });
+    localStorage.setItem("posts", JSON.stringify(posts));
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+
+    loadPosts();
+  }
+
+  loadPosts();
+</script>
+
+</body>
+</html>
